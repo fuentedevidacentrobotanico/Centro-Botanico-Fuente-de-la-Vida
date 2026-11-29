@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { CANAL_APP_QR, CANAL_SENAL_HLS, origen } from "./src/lib/canal";
+import { CANAL_SENAL_HLS, origen } from "./src/lib/canal";
 import { entornoSitio, plataforma, resolverUrlSitio } from "./src/lib/url-sitio";
 
 const esDesarrollo = process.env.NODE_ENV === "development";
@@ -8,15 +8,15 @@ const esDesarrollo = process.env.NODE_ENV === "development";
 const conHttps = !esDesarrollo && resolverUrlSitio(process.env).startsWith("https://");
 
 // CSP sin nonces (compatible con el prerenderizado de cacheComponents).
-// - img-src: Cloudinary para las fotos de productos.
+// - img-src: Cloudinary para las fotos de productos (el QR del canal es un archivo propio en public/).
 // - frame-src: mapa de Google en la página del local (HU-04).
-// - media-src: señal en vivo del canal URES TV (página /canal); img-src también permite su QR de descarga.
+// - media-src: señal en vivo del canal URES TV (página /canal).
 // - 'unsafe-eval' solo en desarrollo (lo necesita el modo dev de React).
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${esDesarrollo ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' blob: data: https://res.cloudinary.com ${origen(CANAL_APP_QR)}`,
+  "img-src 'self' blob: data: https://res.cloudinary.com",
   `media-src 'self' blob: ${origen(CANAL_SENAL_HLS)}`,
   "font-src 'self'",
   `connect-src 'self' ${origen(CANAL_SENAL_HLS)}`,

@@ -39,7 +39,7 @@ export default function PaginaCanal() {
           <p className="mt-2 text-sm text-zinc-600">Disponible para Android.</p>
           {/* Desde el computador: escanear con el celular */}
           <figure className="mt-5 hidden lg:block">
-            {/* eslint-disable-next-line @next/next/no-img-element -- imagen externa pequeña, sin optimizar */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- SVG propio y pequeño, no necesita optimización */}
             <img src={CANAL_APP_QR} alt={`Código QR para descargar la app de ${CANAL_NOMBRE}`} width={160} height={160} loading="lazy" className="rounded-lg bg-white p-2" />
             <figcaption className="mt-2 text-sm text-zinc-600">Escanéalo con la cámara de tu celular.</figcaption>
           </figure>
